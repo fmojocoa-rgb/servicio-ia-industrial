@@ -1,0 +1,97 @@
+[
+    {
+        "id": "R1",
+        "condiciones": [
+            "alerta_temperatura"
+        ],
+        "conclusion": "verificar_temperatura",
+        "prioridad": 1
+    },
+    {
+        "id": "R2",
+        "condiciones": [
+            "alerta_vibracion"
+        ],
+        "conclusion": "verificar_vibracion",
+        "prioridad": 1
+    },
+    {
+        "id": "R3",
+        "condiciones": [
+            "verificar_temperatura",
+            "verificar_vibracion"
+        ],
+        "conclusion": "recomendar_inspeccion",
+        "prioridad": 2
+    },
+    {
+        "id": "R4",
+        "condiciones": [
+            "cnn_posible_anomalia",
+            "lstm_posible_anomalia"
+        ],
+        "conclusion": "recomendar_revision_modelos",
+        "prioridad": 2
+    },
+    {
+        "id": "R5",
+        "condiciones": [
+            "cnn_posible_anomalia",
+            "lstm_normal"
+        ],
+        "conclusion": "revisar_discrepancia_modelos",
+        "prioridad": 3
+    },
+    {
+        "id": "R6",
+        "condiciones": [
+            "cnn_normal",
+            "lstm_posible_anomalia"
+        ],
+        "conclusion": "revisar_discrepancia_modelos",
+        "prioridad": 3
+    },
+    {
+        "id": "R7",
+        "condiciones": [
+            "cnn_sin_datos"
+        ],
+        "conclusion": "completar_informacion",
+        "prioridad": 4
+    },
+    {
+        "id": "R8",
+        "condiciones": [
+            "lstm_sin_datos"
+        ],
+        "conclusion": "completar_informacion",
+        "prioridad": 4
+    },
+    {
+        "id": "R9",
+        "condiciones": [
+            "temperatura_sin_datos"
+        ],
+        "conclusion": "completar_informacion",
+        "prioridad": 4
+    },
+    {
+        "id": "R10",
+        "condiciones": [
+            "vibracion_sin_datos"
+        ],
+        "conclusion": "completar_informacion",
+        "prioridad": 4
+    },
+    {
+        "id": "R11",
+        "condiciones": [
+            "cnn_normal",
+            "lstm_normal",
+            "sin_alerta_temperatura",
+            "sin_alerta_vibracion"
+        ],
+        "conclusion": "continuar_monitoreo",
+        "prioridad": 1
+    }
+]
